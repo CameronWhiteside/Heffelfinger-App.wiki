@@ -1,153 +1,98 @@
 # **Database Schema**
+
 Visual Available [Here]
 
-
 ## `Users`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| userName      | string(50)| not null, unique               |
-| hashedPassword| string    | not null                       |
-| email         | string    | not null, unique               |
 
-## `UserRoles`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| userId        | integer   | not null, unique               |
-| roleId        | integer   | not null                       |
-
-* userId references `Users` table
-* roleId references `SiteRoles` table
-
+| column name    | data type  | details               |
+| -------------- | ---------- | --------------------- |
+| id             | integer    | not null, primary key |
+| userName       | string(50) | not null, unique      |
+| hashedPassword | string     | not null              |
+| email          | string     | not null, unique      |
 
 ## `SiteRoles`
-| column name | data type | details                   |
-|-------------|-----------|---------------------------|
-| id          | integer   | not null, primary key     |
-| role       | string    | not null, unique          |
 
-
-## `images`
 | column name | data type | details               |
-|-------------|-----------|-----------------------|
+| ----------- | --------- | --------------------- |
 | id          | integer   | not null, primary key |
-| url         | string    | not null              |
+| role        | string    | not null, unique      |
 
+## `UserRoles`
 
-## `tagcategories`
+| column name | data type | details          |
+| ----------- | --------- | ---------------- |
+| userId      | integer   | not null, unique |
+| roleId      | integer   | not null         |
+
+-   userId references `Users` table
+-   roleId references `SiteRoles` table
+
+## `Companies`
+
+| column name  | data type | details               |
+| ------------ | --------- | --------------------- |
+| id           | integer   | not null, primary key |
+| name         | string    | not null, unique      |
+| description  | string    | not null              |
+| tagline      | string    | not null              |
+| logo         | strink    |                       |
+| location     | string    |                       |
+| website      | string    |                       |
+| twitterUrl   | string    |                       |
+| facebookUrl  | string    |                       |
+| instagramUrl | string    |                       |
+| linkedinUrl  | string    |                       |
+
+## `CompanyRoles`
+
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer   | not null, primary key |
+| role        | string    | not null, unique      |
+
+-   userId references `Users` table
+-   companyRoleId references `CompanyRoles` table
+-   companyId references `Companies` table
+
+## `Employees`
+
+| column name   | data type | details  |
+| ------------- | --------- | -------- |
+| userId        | integer   | not null |
+| companyRoleId | integer   | not null |
+| companyId     | integer   | not null |
+
+## `Events`
+
 | column name   | data type | details               |
-|---------------|-----------|-----------------------|
+| ------------- | --------- | --------------------- |
 | id            | integer   | not null, primary key |
 | name          | string    | not null, unique      |
+| startDateTime | date      | not null              |
+| endDateTime   | date      | not null              |
+| meetingLink   | string    | not null              |
+| description   | string    |                       |
+| capacity      | integer   |                       |
+| hostId        | integer   | not null              |
 
+-   hostId references `Companies` table
 
-## `tags`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| name          | string    | not null, unique               |
-| tagCategoryId | integer   | not null                       |
+## `Tags`
 
-* tagCategoryId references `tagcategories` table
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer   | not null, primary key |
+| name        | string    | not null, unique      |
 
-## `statustypes`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| type          | string    | not null, unique               |
+## `EventTags`
 
+| column name | data type | details  |
+| ----------- | --------- | -------- |
+| eventId     | integer   | not null |
+| tagId       | integer   | not null |
 
-## `ingredients`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| name          | string    | not null, unique               |
+-   eventId references `Events` table
+-   tagId references `Tags` table
 
-
-## `measurements`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| type          | string    | not null, unique               |
-
-
-
-* imageId references `images` table
-
-## `collections`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| name          | string    | not null, unique               |
-| userId        | integer   | not null                       |
-
-* userId references `users` table
-
-## `recipes`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| name          | string    | not null                       |
-| description   | text      | not null                       |
-| userId        | integer   | not null                       |
-| steps         | text      | not null                       |
-| imageId       | integer   |                                |
-
-* userId references `users` table
-* imageId references `images` table
-
-## `recipecollections`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| recipeId      | integer   | not null                       |
-| collectionId  | integer   | not null                       |
-
-* recipeId references `recipes` table
-* collectionId references `collections` table
-
-## `reviews`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| id            | integer   | not null, primary key          |
-| userId        | integer   | not null                       |
-| recipeId      | integer   | not null                       |
-| review        | string    | not null                       |
-| imageId       | integer   |                                |
-| rating        | integer   | not null                       |
-
-* userId references `users` table
-* recipeId references `recipes` table
-* imageId references `images` table
-
-## `recipetags`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| tagId         | integer   | not null                       |
-| recipeId      | integer   | not null                       |
-
-* tagId references `tags` table
-
-## `recipestatuses`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| userId        | integer   | not null                       |
-| recipeId      | integer   | not null                       |
-| statusId      | integer   | not null                       |
-
-* userId references `users` table
-* recipeId references `recipes` table
-* statusId references `statuses` table
-
-## `recipeingredients`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| recipeId      | integer   | not null                       |
-| ingredientId  | integer   | not null                       |
-| quantity      | numeric   | not null                       |
-| measurementId | integer   | not null                       |
-
-* recipeId references `recipes` table
-* ingredientId references `ingredients` table
-* measurementId references `measurements` table
-
-[Here]: https://dbdiagram.io/d/61d636673205b45b73d8c2a2
+[here]: https://dbdiagram.io/d/61d636673205b45b73d8c2a2
