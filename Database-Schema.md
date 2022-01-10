@@ -1,4 +1,4 @@
-# **Database Schema**
+# **Database Schema**![Heffelfinger Database Diagram](https://i.ibb.co/4jLkjdQ/Heffelfinger-1.png)
 
 Visual Available [Here]
 
