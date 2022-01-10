@@ -40,7 +40,3 @@
 * Logged in users that are employees of a company can create delete event tags to an event hosted by that company.  
 * All users can view tags associated with a given event.
 * All users can view events associated with a given tag.
-
-## 8. Bonus Features
-* Bonus: Search across multiple models - search by ingredient, recipe name, username, created date?, ratings
-* Bonus: Tags - Logged in users can add a tag to a recipe that they've added that describes the recipe (ex. spicy, Asian, sweet, etc.) -- allow null, optional; other possible additional tags:  price, ease, cleanup, prep time
