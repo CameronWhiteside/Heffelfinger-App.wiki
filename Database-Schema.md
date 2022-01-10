@@ -1,4 +1,4 @@
-# **Database Schema**![Heffelfinger Database Diagram](https://i.ibb.co/4jLkjdQ/Heffelfinger-1.png)
+# **Database Schema**![Heffelfinger Database Diagram](https://i.ibb.co/WyMmNJJ/Heffelfinger-2.png)
 
 Visual Available [Here]
 
@@ -7,9 +7,12 @@ Visual Available [Here]
 | column name    | data type  | details               |
 | -------------- | ---------- | --------------------- |
 | id             | integer    | not null, primary key |
-| userName       | string(50) | not null, unique      |
+| firstName       | string(50) | not null, unique      |
+| lastName       | string(50) | not null, unique      |
 | hashedPassword | string     | not null              |
 | email          | string     | not null, unique      |
+updatedAt|date| not null
+createdAt|date| not null
 
 ## `SiteRoles`
 
@@ -43,6 +46,8 @@ Visual Available [Here]
 | facebookUrl  | string    |                       |
 | instagramUrl | string    |                       |
 | linkedinUrl  | string    |                       |
+updatedAt|date| not null
+createdAt|date| not null
 
 ## `CompanyRoles`
 
@@ -63,6 +68,7 @@ Visual Available [Here]
 | companyRoleId | integer   | not null |
 | companyId     | integer   | not null |
 
+
 ## `Events`
 
 | column name   | data type | details               |
@@ -75,6 +81,8 @@ Visual Available [Here]
 | description   | string    |                       |
 | capacity      | integer   |                       |
 | hostId        | integer   | not null              |
+updatedAt|date| not null
+createdAt|date| not null
 
 -   hostId references `Companies` table
 
@@ -84,6 +92,8 @@ Visual Available [Here]
 | ----------- | --------- | --------------------- |
 | id          | integer   | not null, primary key |
 | name        | string    | not null, unique      |
+updatedAt|date| not null
+createdAt|date| not null
 
 ## `EventTags`
 
