@@ -9,12 +9,6 @@ List of features needed for the minimum viable product
 ## [Database Schema]
 Schema of the PostgreSQL database
 
-## [API Documentation]
-API routes that return JSON and that will be used by the frontend to accessing the database
-
-## [Frontend Routes]
-Routes that logically render a user interface 
-
 
 [Feature List]: https://github.com/CameronWhiteside/Heffelfinger-App/wiki/Feature-List
 
