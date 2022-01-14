@@ -1,4 +1,4 @@
-# **Database Schema**![Heffelfinger Database Diagram](https://i.ibb.co/WyMmNJJ/Heffelfinger-2.png)
+# **Database Schema**![Heffelfinger Database Diagram](https://i.ibb.co/xMzRzG9/Heffelfinger-3.png)
 
 Visual Available [Here]
 
@@ -38,14 +38,10 @@ createdAt|date| not null
 | id           | integer   | not null, primary key |
 | name         | string    | not null, unique      |
 | description  | string    | not null              |
-| tagline      | string    | not null              |
-| logo         | strink    |                       |
+| headline    | string    | not null              |
+| imageUrl     | string    |                       |
 | location     | string    |                       |
-| website      | string    |                       |
-| twitterUrl   | string    |                       |
-| facebookUrl  | string    |                       |
-| instagramUrl | string    |                       |
-| linkedinUrl  | string    |                       |
+
 updatedAt|date| not null
 createdAt|date| not null
 
@@ -85,6 +81,26 @@ updatedAt|date| not null
 createdAt|date| not null
 
 -   hostId references `Companies` table
+
+
+## `ExternalLinks`
+
+| column name   | data type | details               |
+| ------------- | --------- | --------------------- |
+| id            | integer   | not null, primary key |
+| url          | string    | not null     |
+| userId | integer      |          |
+| companyId | integer      |          |
+| eventId | integer      |          |
+| isPrimary   | boolean      |              |
+| primaryLabel  | string    |             |
+updatedAt|date| not null
+createdAt|date| not null
+
+-   userId references `Users` table
+-   companyId references `Companies` table
+-   eventId references `Events` table
+
 
 ## `Tags`
 
